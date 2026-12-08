@@ -1,0 +1,21 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "featomic",
+  "description": "Fast and flexible calculation of atomistic representations for machine learning",
+  "folders": [
+    "docs",
+    "featomic",
+    "python"
+  ],
+  "excludeFolders": [
+    "build",
+    "dist",
+    ".git",
+    "node_modules",
+    "__pycache__"
+  ],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "LICENSE"
+  ]
+}

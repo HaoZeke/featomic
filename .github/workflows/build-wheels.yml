@@ -38,19 +38,19 @@ jobs:
           - image: rustc-manylinux_2_28_aarch64
             os: ubuntu-24.04-arm
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
 
       - name: build ${{ matrix.image }} docker image
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: python/scripts/${{ matrix.image }}
           tags: ${{ matrix.image }}:latest
           outputs: type=docker,dest=${{ runner.temp }}/${{ matrix.image }}.tar,compression=zstd,force-compression=true,oci-mediatypes=true
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: docker-image-${{ matrix.image }}
           path: ${{ runner.temp }}/${{ matrix.image }}.tar
@@ -85,18 +85,18 @@ jobs:
             rust-target: x86_64-pc-windows-msvc
             cibw-arch: AMD64
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
       - name: setup rust
-        uses: dtolnay/rust-toolchain@master
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: stable
           target: ${{ matrix.rust-target }}
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.14"
 
@@ -105,7 +105,7 @@ jobs:
 
       - name: download manylinux with rust docker image
         if: startsWith(matrix.os, 'ubuntu')
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: docker-image-rustc-manylinux_2_28_${{ matrix.cibw-arch }}
           path: ${{ runner.temp }}
@@ -129,7 +129,7 @@ jobs:
             MACOSX_DEPLOYMENT_TARGET=11
             FEATOMIC_NO_LOCAL_DEPS=1
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: wheel-${{ matrix.os }}-${{ matrix.cibw-arch }}
           path: ./wheelhouse/*.whl
@@ -185,18 +185,18 @@ jobs:
           - {torch-version: '2.13', cibw-python: 'cp314-*'}
           - {torch-version: '2.14', cibw-python: 'cp314-*'}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
       - name: setup rust
-        uses: dtolnay/rust-toolchain@master
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: stable
           target: ${{ matrix.rust-target }}
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.14"
 
@@ -205,7 +205,7 @@ jobs:
 
       - name: download manylinux with rust docker image
         if: startsWith(matrix.os, 'ubuntu')
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: docker-image-rustc-manylinux_2_28_${{ matrix.cibw-arch }}
           path: ${{ runner.temp }}
@@ -251,7 +251,7 @@ jobs:
                               --exclude libc10.so \
                               -w {dest_dir} {wheel}
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: torch-single-version-wheel-${{ matrix.torch-version }}-${{ matrix.os }}-${{ matrix.arch }}
           path: ./wheelhouse/*.whl
@@ -276,17 +276,17 @@ jobs:
             os: windows-2022
             arch: x86_64
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Download wheels
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: torch-single-version-wheel-*-${{ matrix.os }}-${{ matrix.arch }}
           merge-multiple: false
           path: dist
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.14"
 
@@ -321,7 +321,7 @@ jobs:
       - name: check wheels with twine
         run: twine check wheelhouse/*
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: torch-wheel-${{ matrix.os }}-${{ matrix.arch }}
           path: ./wheelhouse/*.whl
@@ -330,12 +330,12 @@ jobs:
     runs-on: ubuntu-24.04
     name: sdist
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.14"
 
@@ -353,7 +353,7 @@ jobs:
           ./scripts/package-featomic.sh dist/cxx/
           ./scripts/package-featomic-torch.sh dist/cxx/
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: sdist
           path: |
@@ -369,27 +369,27 @@ jobs:
       pull-requests: write
     steps:
       - name: Download featomic wheels
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           path: wheels
           pattern: wheel-*
           merge-multiple: true
 
       - name: Download featomic-torch wheels
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           path: wheels
           pattern: torch-wheel-*
           merge-multiple: true
 
       - name: Download sdists
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           path: wheels
           name: sdist
 
       - name: Re-upload a single wheels artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: wheels
           path: |
@@ -397,7 +397,7 @@ jobs:
             wheels/cxx/*
 
       - name: Comment with download link
-        uses: PicoCentauri/comment-artifact@v1
+        uses: PicoCentauri/comment-artifact@00e4407b6a6e77d0730b5bb0f558865d786d79ee # v1
         if: github.event.pull_request.head.repo.fork == false
         with:
           name: wheels
@@ -405,7 +405,7 @@ jobs:
 
       - name: upload to GitHub release (featomic)
         if: startsWith(github.ref, 'refs/tags/featomic-v')
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           files: |
             wheels/cxx/featomic-cxx-*.tar.gz
@@ -416,7 +416,7 @@ jobs:
 
       - name: upload to GitHub release (featomic-torch)
         if: startsWith(github.ref, 'refs/tags/featomic-torch-v')
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           files: |
             wheels/cxx/featomic-torch-cxx-*.tar.gz
